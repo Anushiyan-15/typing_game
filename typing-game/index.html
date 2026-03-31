@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Pro | Master Your Speed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div id="landingSection" class="card hero-section">
+        <div class="floating-keys">
+            <span>A</span><span>S</span><span>D</span><span>F</span><span>J</span><span>K</span><span>L</span><span>T</span><span>Y</span><span>P</span>
+        </div>
+        <div class="hero-icon">⌨️</div>
+        <h1>⚡ Master Your Typing Speed</h1>
+        <p>Enhance your accuracy and focus with our high-performance tracking suite. Designed for professionals and language learners alike.</p>
+        <div class="feature-cards">
+            <div class="feature-card"><span class="feature-icon">🚀</span><span>Speed Track</span></div>
+            <div class="feature-card"><span class="feature-icon">🎯</span><span>Accuracy</span></div>
+            <div class="feature-card"><span class="feature-icon">📈</span><span>Analytics</span></div>
+        </div>
+        <div class="hero-btns">
+            <button class="btn-primary" onclick="openLogin()">Sign In</button>
+            <button class="btn-secondary" onclick="openSignup()">Create Account</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h2>Welcome Back</h2>
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button class="btn-primary" onclick="login()">Login Account</button>
+            <p class="form-footer">New here? <span onclick="switchToSignup()">Create an account</span></p>
+            <button class="btn-close" onclick="closeLogin()">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal" style="display:none;">
+        <div class="modal-content wide-modal">
+            <h2>Join the Community</h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe">
+                </div>
+                <div class="form-field">
+                    <label>NIC Number</label>
+                    <input type="text" id="nic" placeholder="10 digits only" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10); document.getElementById('nicCount').textContent=this.value.length+'/10'">
+                    <small id="nicCount" class="field-hint">0/10 digits</small>
+                </div>
+                <div class="form-field">
+                    <label>Username</label>
+                    <input type="text" id="signupUsername" placeholder="Choose username">
+                </div>
+                <div class="form-field">
+                    <label>Gmail Address</label>
+                    <input type="email" id="email" placeholder="you@gmail.com">
+                    <small class="field-hint">Only @gmail.com accepted</small>
+                </div>
+            </div>
+            <div class="form-field">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="Min 4 characters">
+            </div>
+            <button class="btn-primary" onclick="signup()">Create Account</button>
+            <p class="form-footer">Already a member? <span onclick="switchToLogin()">Sign In</span></p>
+            <button class="btn-close" onclick="closeSignup()">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- App Section -->
+    <div id="appSection" class="hidden">
+        <div class="nav">
+            <h2>Hello, <span id="usernameDisplay" class="text-neon"></span></h2>
+            <div class="nav-controls">
+                <button class="nav-btn active" id="gameBtn" onclick="showGame()">🎮 Game</button>
+                <button class="nav-btn" id="dashBtn" onclick="showDashboard()">📊 Dashboard</button>
+                <button class="btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Game Section -->
+        <div id="gameSection" class="card">
+            <div class="section-header">
+                <h3>⚡ Practice Arena</h3>
+                <div class="timer-settings">
+                    <label>Duration:</label>
+                    <input type="number" id="timeInput" value="60" min="10">
+                    <span>sec</span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button class="btn-success" id="startBtn" onclick="startGame()">▶ Start Session</button>
+                <button class="btn-stop hidden" id="stopBtn" onclick="endGame()">⏹ Stop</button>
+                <h2 id="timer">00</h2>
+            </div>
+            <div id="textDisplay" class="text-box"></div>
+            <textarea id="textInput" placeholder="Start a session first..." disabled></textarea>
+            <div id="results" class="results-grid hidden"></div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="card hidden">
+            <div class="dash-header">
+                <button class="btn-back" onclick="showGame()">← Back to Game</button>
+                <h3>📊 Performance Analytics</h3>
+            </div>
+
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div id="userDetails" class="info-card"></div>
+
+            <div class="dashboard-actions">
+                <button class="btn-primary" id="editBtn" onclick="enableEdit()">✏️ Update Profile</button>
+                <button class="btn-secondary" onclick="showHistoryPopup()">📜 View History</button>
+                <button class="btn-muted" onclick="toggleSound()" id="soundBtn">🔊 Sound: ON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal" style="display:none;">
+        <div class="modal-content wide-modal">
+            <h3>📜 Session History</h3>
+            <div class="chart-container">
+                <canvas id="wpmChart" height="220"></canvas>
+            </div>
+            <div id="historyContent" class="history-list"></div>
+            <button class="btn-close" onclick="closeHistoryPopup()">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
